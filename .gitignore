@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local data (the SQLite file lives on the Railway volume in production)
+/data/
+*.db
+*.db-shm
+*.db-wal
+
+# node
+node_modules/
+.next/
+*.tsbuildinfo
+
+# editor / OS / tools
+.vercel/
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
