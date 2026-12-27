@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SharedList } from "./shared-list";
 
 export const metadata: Metadata = {
-  title: "Five books, shared from Resonate",
+  title: "A shared list of books",
   robots: { index: false },
 };
 

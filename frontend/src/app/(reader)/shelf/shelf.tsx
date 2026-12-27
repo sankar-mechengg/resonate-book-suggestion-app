@@ -140,7 +140,7 @@ export function Shelf() {
                 </Link>
               )}
               <button
-                className="grid size-11 place-items-center text-soft hover:text-alert"
+                className="ml-auto grid size-11 place-items-center text-soft hover:text-alert"
                 aria-label={`Delete ${talk.title}`}
                 onClick={() => {
                   if (confirm(`Delete “${talk.title}” and its books? This cannot be undone.`)) {

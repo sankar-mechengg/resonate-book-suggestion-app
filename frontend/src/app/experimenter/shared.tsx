@@ -14,7 +14,7 @@ export function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-t border-ink py-7">
+    <section className="border-t border-ink py-7 [h1+&]:border-0 [h1+&]:pt-0">
       <h2 className="text-[1.75rem]">{title}</h2>
       {intro && <p className="hint mt-1.5 max-w-[46rem]">{intro}</p>}
       <div className="mt-5">{children}</div>

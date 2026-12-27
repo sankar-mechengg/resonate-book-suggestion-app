@@ -75,7 +75,7 @@ export function Console() {
             </button>
           </div>
         </div>
-        <nav className="wrap overflow-x-auto" aria-label="Console sections">
+        <nav className="wrap [scrollbar-width:none] overflow-x-auto" aria-label="Console sections">
           <ul className="ui flex gap-6">
             {(Object.keys(TABS) as Tab[]).map((id) => (
               <li key={id} className="shrink-0">
@@ -92,6 +92,12 @@ export function Console() {
         </nav>
       </header>
       <main className="wrap grow py-8">
+        {data.storage_is_temporary && (
+          <p role="alert" className="ui mb-8 border-2 border-alert p-4 text-alert">
+            No Railway volume is attached, so accounts and conversations will be lost at the next
+            deploy. Attach a volume with the mount path /data. See Deployment.md.
+          </p>
+        )}
         <h1 className="sr-only">{TABS[tab]}</h1>
         {tab === "usage" && <UsagePanel />}
         {tab === "models" && <Models settings={data} reload={reload} />}

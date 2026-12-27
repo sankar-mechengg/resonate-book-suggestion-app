@@ -45,14 +45,14 @@ export function OpenBook() {
         {/* The block of pages underneath */}
         <div className="absolute inset-x-1 -bottom-2 h-6 rounded-[3px] bg-[#cfc4b2]" aria-hidden />
         <div className="absolute inset-x-0.5 -bottom-1 h-6 rounded-[3px] bg-[#e2d9c9]" aria-hidden />
-        <div className="spread relative text-ink shadow-[0_30px_60px_-20px_rgb(10_2_7/0.7)]">
-          <div className="flex min-h-56 flex-col sm:min-h-[23rem]">
+        <div className="lit spread relative shadow-[0_30px_60px_-20px_rgb(10_2_7/0.7)]">
+          <div className="verso flex min-h-56 flex-col border-line p-6 max-sm:border-b sm:min-h-[23rem] sm:p-8">
             <p className="ui text-soft">Your life</p>
             <p key={open} className="pencil settle mt-4 text-[1.375rem] leading-[1.45] sm:mt-8">
               {pair.yours}
             </p>
           </div>
-          <div className="flex min-h-64 flex-col sm:min-h-[23rem]">
+          <div className="recto flex min-h-64 flex-col p-6 sm:min-h-[23rem] sm:p-8">
             <p className="ui text-soft">Their story</p>
             <div key={open} className="settle flex grow flex-col">
               <p className="mt-4 text-[1.25rem] leading-[1.5] sm:mt-8">{pair.theirs}</p>

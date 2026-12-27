@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 /* Ink is what is printed. Pencil is what belongs to the reader. Cloth is the binding. */
-:root {
+:root,
+.lit {
   color-scheme: light;
   --paper: #f3efe6;
   --leaf: #fbf9f4;
@@ -60,6 +61,7 @@
 @layer base {
   html {
     scroll-padding-top: 5.5rem;
+    scrollbar-gutter: stable;
   }
   body {
     background: var(--paper);
@@ -218,28 +220,26 @@
     background: var(--leaf);
   }
 
-  /* An open book: two pages meeting at a gutter. */
+  /* A page that stays paper-white in the dark theme too. */
+  .lit {
+    color: var(--ink);
+  }
+
+  /* An open book: left (verso) and right (recto) pages meeting at a gutter. */
   .spread {
     display: grid;
     border-radius: 3px;
     background: var(--leaf);
     overflow: hidden;
   }
-  .spread > * {
-    padding: clamp(1.125rem, 3vw, 2rem);
-  }
-  .spread > :first-child {
-    border-bottom: 1px solid var(--line);
-  }
   @media (min-width: 40rem) {
     .spread {
       grid-template-columns: 1fr 1fr;
     }
-    .spread > :first-child {
-      border-bottom: 0;
+    .verso {
       background: linear-gradient(to left, rgb(33 27 30 / 0.13), transparent 2.5rem);
     }
-    .spread > :last-child {
+    .recto {
       background: linear-gradient(to right, rgb(33 27 30 / 0.13), transparent 2.5rem);
     }
   }

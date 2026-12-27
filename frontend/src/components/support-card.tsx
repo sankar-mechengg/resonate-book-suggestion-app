@@ -15,7 +15,7 @@ export function SupportCard({ onContinue, busy }: { onContinue: () => void; busy
       aria-labelledby="support-title"
       className="settle rounded-[3px] border-2 border-pencil bg-leaf p-5 sm:p-7"
     >
-      <h2 id="support-title" className="text-[1.75rem]">
+      <h2 id="support-title" className="scroll-mt-28 text-[1.75rem]">
         Please talk to someone now
       </h2>
       <p className="mt-2">

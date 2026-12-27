@@ -22,9 +22,14 @@ export function Talk({ id }: { id: string }) {
   const box = useRef<HTMLTextAreaElement>(null);
 
   const count = talk?.messages.length ?? 0;
+  const paused = talk?.support_state === "active";
   useEffect(() => {
-    if (count > 1 || sending) end.current?.scrollIntoView({ block: "end", behavior: "smooth" });
-  }, [count, sending]);
+    if (paused && !sending) {
+      document.getElementById("support-title")?.scrollIntoView({ block: "start", behavior: "smooth" });
+    } else if (count > 1 || sending) {
+      end.current?.scrollIntoView({ block: "end", behavior: "smooth" });
+    }
+  }, [count, sending, paused]);
 
   if (!talk) {
     return (
@@ -81,7 +86,6 @@ export function Talk({ id }: { id: string }) {
   }
 
   const last = talk.messages.at(-1);
-  const paused = talk.support_state === "active";
   const quick = !sending && !paused && last?.role === "assistant" ? last.quick_replies : [];
   const found = talk.latest_set && talk.latest_set.status !== "failed" ? talk.latest_set : null;
   const canSearch = talk.can_search && !sending;
@@ -187,7 +191,7 @@ export function Talk({ id }: { id: string }) {
                   void send(draft);
                 }
               }}
-              placeholder={outOfMessages ? "No messages left for today" : "Write as much or as little as you like"}
+              placeholder={outOfMessages ? "No messages left for today" : "Write your reply"}
               disabled={outOfMessages}
               className="pencil field-sizing-content max-h-52 min-h-11 grow resize-none bg-transparent px-3 py-2 text-lg leading-normal outline-none"
             />
@@ -207,7 +211,7 @@ export function Talk({ id }: { id: string }) {
 
 function ReaderLine({ children }: { children: string }) {
   return (
-    <p className="pencil ml-auto w-fit max-w-[34rem] border-r-2 border-pencil pr-5 text-right text-xl leading-relaxed whitespace-pre-wrap">
+    <p className="pencil ml-auto w-fit max-w-[34rem] border-r-2 border-pencil pr-5 text-xl leading-relaxed whitespace-pre-wrap">
       {children}
     </p>
   );

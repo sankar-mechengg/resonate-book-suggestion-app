@@ -35,6 +35,7 @@ export type Settings = {
   keys: KeyStatus[];
   can_save_keys: boolean;
   demo: boolean;
+  storage_is_temporary: boolean;
   suggested_models: Record<ProviderId, string[]>;
   prices: Record<ProviderId, Record<string, [number, number]>>;
 };

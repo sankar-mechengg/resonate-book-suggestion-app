@@ -1,7 +1,7 @@
 "use client";
 
 import { Bookmark, BookmarkCheck, Repeat2 } from "lucide-react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { ErrorNote, Hum } from "@/components/brand";
 import { Cover } from "@/components/cover";
 import { api, errorText } from "@/lib/api";
@@ -165,28 +165,25 @@ function Resonance({ book }: { book: Book }) {
 }
 
 function FacingPages({ book }: { book: Book }) {
+  const them = book.main_character || "Their story";
   return (
-    <div className="spread mt-9 max-w-[52rem] border border-line">
-      <div>
-        <h3 className="ui text-soft">Your life</h3>
-        <ul className="mt-4 space-y-5">
-          {book.parallels.map((p) => (
-            <li key={p.yours} className="pencil text-lg leading-snug">
-              {p.yours}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h3 className="ui text-soft">{book.main_character || "Their story"}</h3>
-        <ul className="mt-4 space-y-5">
-          {book.parallels.map((p) => (
-            <li key={p.theirs} className="text-lg leading-snug">
-              {p.theirs}
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div className="spread mt-9 max-w-[52rem] border border-line text-lg leading-snug">
+      <h3 className="ui verso hidden px-8 pt-6 text-soft sm:block">Your life</h3>
+      <h3 className="ui recto hidden px-8 pt-6 text-soft sm:block">{them}</h3>
+      {book.parallels.map((p) => (
+        <Fragment key={p.yours}>
+          <p className="verso px-5 pt-5 sm:px-8 sm:pb-3">
+            <span className="ui block pb-1 text-soft sm:sr-only">You</span>
+            <span className="pencil">{p.yours}</span>
+          </p>
+          <p className="recto border-line px-5 pt-3 pb-5 not-last:border-b sm:border-0! sm:px-8 sm:pt-5 sm:pb-3">
+            <span className="ui block pb-1 text-soft sm:sr-only">{them}</span>
+            {p.theirs}
+          </p>
+        </Fragment>
+      ))}
+      <span className="verso hidden h-4 sm:block" />
+      <span className="recto hidden h-4 sm:block" />
     </div>
   );
 }
