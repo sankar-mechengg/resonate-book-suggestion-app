@@ -33,8 +33,8 @@ async def generate(model: str, api_key: str, request: Request) -> Result:
     async with openai.AsyncOpenAI(
         api_key=api_key,
         base_url=BASE_URL,
-        timeout=300,
-        max_retries=1,
+        timeout=request.timeout,
+        max_retries=request.retries,
         default_headers={"X-Title": "Resonate"},
     ) as client:
         response = await client.chat.completions.create(**params, extra_body=extra)

@@ -30,7 +30,9 @@ async def generate(model: str, api_key: str, request: Request) -> Result:
         params["max_tool_calls"] = request.max_web_searches
         params["include"] = ["web_search_call.action.sources"]
 
-    async with openai.AsyncOpenAI(api_key=api_key, timeout=300, max_retries=1) as client:
+    async with openai.AsyncOpenAI(
+        api_key=api_key, timeout=request.timeout, max_retries=request.retries
+    ) as client:
         response = await client.responses.create(**params)
 
     if response.status != "completed":

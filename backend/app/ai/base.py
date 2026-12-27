@@ -24,6 +24,9 @@ class Request:
     max_web_searches: int = 0
     max_tokens: int = 16000
     effort: Effort = "medium"
+    # Seconds for one attempt, and how often the SDK may try again.
+    timeout: int = 300
+    retries: int = 1
 
 
 @dataclass

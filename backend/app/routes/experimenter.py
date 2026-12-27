@@ -143,6 +143,8 @@ async def test_model(body: TestModel):
         messages=[{"role": "user", "content": "Say hello to Resonate."}],
         max_tokens=2000,
         effort="low",
+        timeout=60,
+        retries=0,
     )
     started = time.monotonic()
     try:

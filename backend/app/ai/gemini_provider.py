@@ -29,7 +29,7 @@ async def generate(model: str, api_key: str, request: Request) -> Result:
         )
         for m in request.messages
     ]
-    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=300_000))
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=request.timeout * 1000))
     try:
         response = await client.aio.models.generate_content(
             model=model, contents=contents, config=config

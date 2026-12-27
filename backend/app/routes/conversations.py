@@ -119,6 +119,10 @@ async def _ask_guide(
             schema=CHAT_SCHEMA,
             max_tokens=8000,
             effort="low",
+            # The reader is waiting, and the web proxy gives up after two
+            # minutes: move on to the next provider early instead.
+            timeout=35,
+            retries=0,
         ),
         _parse_reply,
         task="chat",

@@ -49,7 +49,9 @@ async def generate(model: str, api_key: str, request: Request) -> Result:
     texts: list[str] = []
     sources: list[Source] = []
 
-    async with anthropic.AsyncAnthropic(api_key=api_key, timeout=300, max_retries=1) as client:
+    async with anthropic.AsyncAnthropic(
+        api_key=api_key, timeout=request.timeout, max_retries=request.retries
+    ) as client:
         for _ in range(_MAX_RESUMES + 1):
             async with client.beta.messages.stream(**params) as stream:
                 message = await stream.get_final_message()

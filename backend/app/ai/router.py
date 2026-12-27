@@ -1,5 +1,6 @@
 """Chooses a model for each task, falls back when one fails, records usage."""
 
+import asyncio
 import json
 import logging
 import time
@@ -134,7 +135,11 @@ async def run_one(
             key = get_secret(choice.provider)
             if not key:
                 raise ProviderError("No API key is set for this provider.")
-            result = await _GENERATE[choice.provider](choice.model, key, request)
+            # SDK timeouts restart with every chunk of a stream; this one does not.
+            # A long web search can resume several times, so it gets more room.
+            limit = request.timeout * (3 if request.max_web_searches else 1 + request.retries)
+            async with asyncio.timeout(limit):
+                result = await _GENERATE[choice.provider](choice.model, key, request)
         value = parse(result.text)
     except Exception as error:
         text = describe_error(error)
