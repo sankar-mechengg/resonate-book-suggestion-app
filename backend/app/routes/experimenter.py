@@ -90,6 +90,7 @@ def get_settings():
         "keys": [secret_status(name) for name in (*PROVIDERS, "signup")],
         "can_save_keys": bool(get_config().app_secret),
         "demo": get_config().demo_mode,
+        "storage_is_temporary": get_config().storage_is_temporary,
         "suggested_models": {p: list(models) for p, models in catalog.PRICES.items()},
         "prices": catalog.PRICES,
     }

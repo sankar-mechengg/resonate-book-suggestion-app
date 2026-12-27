@@ -12,11 +12,19 @@ from .routes import auth, conversations, experimenter, reading_list, recommendat
 from .settings_store import get_secret
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+# These log full request URLs, which can hold a key or a reader's book titles.
+for _name in ("httpx", "httpx2", "google_genai"):
+    logging.getLogger(_name).setLevel(logging.WARNING)
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     db.migrate()
+    if get_config().storage_is_temporary:
+        logging.getLogger("resonate").error(
+            "No Railway volume is attached. Accounts and conversations will be LOST at the next"
+            " deploy. Attach a volume with the mount path /data."
+        )
     db.fail_interrupted_jobs()
     yield
 

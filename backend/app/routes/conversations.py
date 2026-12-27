@@ -158,6 +158,14 @@ def _caring_reply(title: str) -> ChatReply:
     )
 
 
+def _ensure_care(reply: ChatReply) -> ChatReply:
+    """The keyword check found a crisis. If the AI saw nothing wrong, its reply
+    may cheerfully talk about books, so it is replaced."""
+    if reply.distress == "none":
+        return _caring_reply(reply.title)
+    return reply.model_copy(update={"distress": "crisis"})
+
+
 @router.get("")
 def list_conversations(reader: Reader = Depends(settled_reader)):
     with db.read() as conn:
@@ -195,7 +203,7 @@ async def start_conversation(intake: Intake, reader: Reader = Depends(settled_re
     try:
         reply = await _ask_guide(intake.model_dump(), [], "none", reader.id)
         if crisis:
-            reply.distress = "crisis"
+            reply = _ensure_care(reply)
     except ai.AIUnavailable as error:
         limits.refund(event)
         if not crisis:
@@ -255,7 +263,7 @@ async def send_message(
                 json.loads(row["intake"]), history, row["support_state"], reader.id
             )
             if crisis:
-                reply.distress = "crisis"
+                reply = _ensure_care(reply)
         except ai.AIUnavailable as error:
             limits.refund(event)
             if not crisis:

@@ -67,6 +67,7 @@ def test_crisis_shows_support_and_pauses_books(reader, ai, provider_down):
         ai.fail = {"anthropic", "openai"}
     after = say(reader, conversation, "Some days I don’t want to be alive").json()
     assert after["support_state"] == "active" and not after["can_search"]
+    assert "real person" in after["messages"][-1]["content"]
     path = f"/api/conversations/{conversation['id']}"
     assert reader.post(f"{path}/recommendations", json={}).status_code == 409
     after = reader.post(f"{path}/support/acknowledge", json={}).json()

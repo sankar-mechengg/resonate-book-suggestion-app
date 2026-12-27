@@ -42,6 +42,13 @@ class Config(BaseSettings):
         return Path(folder) / "resonate.db"
 
     @property
+    def storage_is_temporary(self) -> bool:
+        """On Railway without a volume, every deploy starts with an empty database."""
+        return bool(os.getenv("RAILWAY_ENVIRONMENT_NAME")) and not os.getenv(
+            "RAILWAY_VOLUME_MOUNT_PATH"
+        )
+
+    @property
     def migrations_dir(self) -> Path:
         return REPO_DIR / "database" / "migrations"
 
